@@ -5,6 +5,12 @@ export const facts = [
   { label: 'Вместе с участием', value: 'Кофе-брейк и доступ к записям' },
 ];
 
+// value backendga yuboriladi (backend/src/format.js dagi bilan bir xil bo'lishi kerak)
+export const trainingFormats = [
+  { value: 'offline', title: 'Очно' },
+  { value: 'online', title: 'Онлайн' },
+];
+
 export const details = [
   { title: 'Место проведения', text: 'г. Ташкент, Шайхантахурский район, ул. Лабзак (Урда), дом 1А' },
   { title: 'Кофе-брейк', text: 'Включён в стоимость участия.' },

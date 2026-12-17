@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { currentPrice, formatSum, plans } from '../data/prices.js';
+import { trainingFormats } from '../data/event.js';
 import { PHONES, TELEGRAM_URL } from '../data/contacts.js';
 import { formatPhone, PHONE_LENGTH, phoneDigits } from '../lib/phone.js';
 import { sendRegistration } from '../lib/api.js';
@@ -12,10 +13,11 @@ const fieldClass = (invalid) =>
     invalid ? 'border-danger' : 'border-line hover:border-mist'
   }`;
 
-function validate({ fullName, phone, days }) {
+function validate({ fullName, phone, format, days }) {
   const errors = {};
   if (fullName.trim().split(/\s+/).filter(Boolean).length < 2) errors.full_name = 'Укажите фамилию и имя';
   if (phone.length !== PHONE_LENGTH) errors.phone = 'Введите номер полностью: 9 цифр после +998';
+  if (!format) errors.format = 'Выберите формат обучения';
   if (!days) errors.days = 'Выберите количество дней';
   return errors;
 }
@@ -75,14 +77,14 @@ function PhoneInput({ value, onChange, invalid }) {
   );
 }
 
-function PlanOption({ plan, checked, onSelect, invalid }) {
+function OptionCard({ name, value, checked, onSelect, invalid, children }) {
   return (
     <label
       className={`flex cursor-pointer items-center gap-3.5 rounded-xl border-2 px-4 py-2.5 transition-colors has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-gold ${
         checked ? 'border-navy bg-navy text-white' : `${invalid ? 'border-danger' : 'border-line'} hover:border-mist hover:bg-surface`
       }`}
     >
-      <input type="radio" name="days" value={plan.days} checked={checked} onChange={onSelect} className="sr-only" />
+      <input type="radio" name={name} value={value} checked={checked} onChange={onSelect} className="sr-only" />
       <span
         aria-hidden="true"
         className={`flex size-5 flex-none items-center justify-center rounded-full border-2 transition-colors ${
@@ -91,18 +93,24 @@ function PlanOption({ plan, checked, onSelect, invalid }) {
       >
         <span className={`size-2.5 rounded-full bg-gold transition-transform ${checked ? 'scale-100' : 'scale-0'}`} />
       </span>
+      {children}
+    </label>
+  );
+}
+
+function PlanOption({ plan, checked, onSelect, invalid }) {
+  return (
+    <OptionCard name="days" value={plan.days} checked={checked} onSelect={onSelect} invalid={invalid}>
       <span className="flex min-w-0 flex-1 flex-wrap items-baseline justify-between gap-x-4">
         <span>
           <span className="text-[17px] font-extrabold">{plan.title}</span>{' '}
           <span className={`text-[14px] ${checked ? 'text-mist' : 'text-muted'}`}>{plan.note}</span>
         </span>
-        <span className="whitespace-nowrap">
-          <span className={`text-[17px] font-extrabold ${checked ? 'text-gold' : ''}`}>
-            {formatSum(currentPrice(plan))}
-          </span>
+        <span className={`text-[17px] font-extrabold whitespace-nowrap ${checked ? 'text-gold' : ''}`}>
+          {formatSum(currentPrice(plan))}
         </span>
       </span>
-    </label>
+    </OptionCard>
   );
 }
 
@@ -156,12 +164,13 @@ export default function RegistrationForm({ onSent }) {
   const formRef = useRef(null);
   const [fullName, setFullName] = useState('');
   const [phone, setPhone] = useState('');
+  const [format, setFormat] = useState(null);
   const [days, setDays] = useState(null);
   const [participants, setParticipants] = useState(1);
   const [submitted, setSubmitted] = useState(false);
   const [status, setStatus] = useState('idle');
 
-  const errors = submitted ? validate({ fullName, phone, days }) : {};
+  const errors = submitted ? validate({ fullName, phone, format, days }) : {};
   const plan = plans.find((item) => item.days === days);
   const price = plan ? currentPrice(plan) : 0;
   const total = price * participants;
@@ -172,7 +181,7 @@ export default function RegistrationForm({ onSent }) {
     if (sending) return;
     setSubmitted(true);
 
-    const [firstError] = Object.keys(validate({ fullName, phone, days }));
+    const [firstError] = Object.keys(validate({ fullName, phone, format, days }));
     if (firstError) {
       formRef.current.querySelector(`[name="${firstError}"]`)?.focus();
       return;
@@ -181,6 +190,7 @@ export default function RegistrationForm({ onSent }) {
     const payload = {
       full_name: fullName.trim().replace(/\s+/g, ' '),
       phone: `+998${phone}`,
+      format,
       days,
       participants,
     };
@@ -235,6 +245,25 @@ export default function RegistrationForm({ onSent }) {
           <ParticipantsInput value={participants} onChange={setParticipants} />
         </div>
 
+        <fieldset className="min-w-0 sm:col-span-2" aria-describedby={errors.format ? 'format-error' : undefined}>
+          <legend className={labelClass}>Формат обучения</legend>
+          <div className="grid grid-cols-2 gap-2 sm:gap-5">
+            {trainingFormats.map((item) => (
+              <OptionCard
+                key={item.value}
+                name="format"
+                value={item.value}
+                checked={item.value === format}
+                onSelect={() => setFormat(item.value)}
+                invalid={Boolean(errors.format)}
+              >
+                <span className="text-[17px] font-extrabold">{item.title}</span>
+              </OptionCard>
+            ))}
+          </div>
+          <FieldError id="format-error">{errors.format}</FieldError>
+        </fieldset>
+
         <fieldset className="min-w-0 sm:col-span-2" aria-describedby={errors.days ? 'days-error' : undefined}>
           <legend className={labelClass}>Бронь на дни</legend>
           <div className="flex flex-col gap-2">
@@ -256,6 +285,12 @@ export default function RegistrationForm({ onSent }) {
         <div>
           <h3 className="text-[22px] font-extrabold">Ваша бронь</h3>
           <dl className="mt-5 flex flex-col gap-3 text-[15px]">
+            <div className="flex justify-between gap-4">
+              <dt className="text-mist">Формат</dt>
+              <dd className="text-right font-bold">
+                {trainingFormats.find((item) => item.value === format)?.title ?? 'Не выбран'}
+              </dd>
+            </div>
             <div className="flex justify-between gap-4">
               <dt className="text-mist">Дни</dt>
               <dd className="text-right font-bold">{plan ? plan.title : 'Не выбраны'}</dd>

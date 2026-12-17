@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { trainingFormats } from '../data/event.js';
 import { formatSum, plans } from '../data/prices.js';
 import { formatPhone } from '../lib/phone.js';
 import { IS_DEMO } from '../lib/api.js';
@@ -14,6 +15,7 @@ export default function RegistrationSuccess({ data, onReset }) {
   const rows = [
     ['ФИО', data.full_name],
     ['Телефон', `+998 ${formatPhone(data.phone.slice(4))}`],
+    ['Формат обучения', trainingFormats.find((item) => item.value === data.format).title],
     ['Дни', plans.find((plan) => plan.days === data.days).title],
     ['Участников', data.participants],
     ['Итого', formatSum(data.total_price)],

@@ -6,4 +6,4 @@ export const PHONES = [
 ];
 
 // Fayl public/ papkasida turadi
-export const OFFER_URL = encodeURI('/ОФЕРТА №1  ДО 28 ДЕКАБРЯ.PDF');
+export const OFFER_URL = encodeURI('/ОФЕРТА №1  ДО 28 ДЕКАБРЯ.pdf');

@@ -9,7 +9,7 @@ export const IS_DEMO = import.meta.env.DEV && DEMO_IN_DEV;
 
 /**
  * Arizani backendga yuboradi.
- * payload: { full_name, phone, days, participants }
+ * payload: { full_name, phone, format, days, participants }
  * Backend narxni o'zi hisoblaydi va saqlangan arizani qaytaradi.
  */
 export async function sendRegistration(payload) {
