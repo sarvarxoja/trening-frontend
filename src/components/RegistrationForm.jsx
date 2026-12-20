@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'react';
-import { currentPrice, formatSum, plans } from '../data/prices.js';
+import { currentPrice, formatSum, isEarlyBooking, plans } from '../data/prices.js';
 import { trainingFormats } from '../data/event.js';
 import { PHONES, TELEGRAM_URL } from '../data/contacts.js';
 import { formatPhone, PHONE_LENGTH, phoneDigits } from '../lib/phone.js';
@@ -106,8 +106,14 @@ function PlanOption({ plan, checked, onSelect, invalid }) {
           <span className="text-[17px] font-extrabold">{plan.title}</span>{' '}
           <span className={`text-[14px] ${checked ? 'text-mist' : 'text-muted'}`}>{plan.note}</span>
         </span>
-        <span className={`text-[17px] font-extrabold whitespace-nowrap ${checked ? 'text-gold' : ''}`}>
-          {formatSum(currentPrice(plan))}
+        <span className="flex flex-col whitespace-nowrap min-[480px]:flex-row min-[480px]:items-baseline min-[480px]:gap-2">
+          {/* 28-dekabrdan keyin standart narx chiqadi, yozuv o'zi yo'qoladi */}
+          {isEarlyBooking() && (
+            <span className={`text-[13px] ${checked ? 'text-mist' : 'text-muted'}`}>цена до 28 декабря</span>
+          )}
+          <span className={`text-[17px] font-extrabold ${checked ? 'text-gold' : ''}`}>
+            {formatSum(currentPrice(plan))}
+          </span>
         </span>
       </span>
     </OptionCard>
