@@ -13,7 +13,7 @@ export default function Hero() {
     <section className="flex min-h-svh flex-col justify-center bg-navy px-6 pt-[72px] pb-[88px] text-white lg:py-[clamp(20px,5svh,72px)]">
       <Container className="flex w-full flex-wrap items-center gap-12">
         <div className="min-w-0 flex-[1_1_520px]">
-          <Eyebrow className="text-gold">Ташкент · 11–15 января 2027</Eyebrow>
+          <Eyebrow className="text-gold">Ташкент · 18–22 января 2027</Eyebrow>
           <h1 className="mt-4 mb-5 text-[36px] leading-[1.08] font-extrabold tracking-[-0.02em] sm:text-[56px] lg:my-[clamp(8px,1.8svh,20px)] lg:text-[clamp(34px,6svh,56px)]">
             Главный практический тренинг января 2027 года
           </h1>

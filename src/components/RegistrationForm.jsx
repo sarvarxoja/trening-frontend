@@ -107,9 +107,9 @@ function PlanOption({ plan, checked, onSelect, invalid }) {
           <span className={`text-[14px] ${checked ? 'text-mist' : 'text-muted'}`}>{plan.note}</span>
         </span>
         <span className="flex flex-col whitespace-nowrap min-[480px]:flex-row min-[480px]:items-baseline min-[480px]:gap-2">
-          {/* 28-dekabrdan keyin standart narx chiqadi, yozuv o'zi yo'qoladi */}
+          {/* 5-yanvardan keyin standart narx chiqadi, yozuv o'zi yo'qoladi */}
           {isEarlyBooking() && (
-            <span className={`text-[13px] ${checked ? 'text-mist' : 'text-muted'}`}>цена до 28 декабря</span>
+            <span className={`text-[13px] ${checked ? 'text-mist' : 'text-muted'}`}>цена до 5 января</span>
           )}
           <span className={`text-[17px] font-extrabold ${checked ? 'text-gold' : ''}`}>
             {formatSum(currentPrice(plan))}

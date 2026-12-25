@@ -5,7 +5,7 @@ export default function Footer() {
   return (
     <footer className="bg-navy-dark p-6 text-mist">
       <Container className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3 text-[14px]">
-        <span>Тренинг 11–15 января 2027 · Ташкент, ул. Лабзак (Урда), 1А</span>
+        <span>Тренинг 18–22 января 2027 · Ташкент, ул. Лабзак (Урда), 1А</span>
         <a
           href={OFFER_URL}
           target="_blank"

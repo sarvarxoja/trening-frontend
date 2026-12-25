@@ -1,8 +1,6 @@
 // DIQQAT: narx o'zgarsa, backend/src/prices.js da ham o'zgartiring.
 
-// Bir kunlik standart narx: tejamkorlik shunga nisbatan hisoblanadi
-export const DAY_PRICE = 850_000;
-
+// Tejamkorlik = regular - early (5-yanvardan keyingi narx minus chegirmali narx)
 export const plans = [
   { days: 1, title: '1 день', note: 'на выбор', early: 800_000, regular: 850_000 },
   { days: 2, title: '2 дня', note: 'на выбор', early: 1_550_000, regular: 1_650_000 },
@@ -14,8 +12,8 @@ export const plans = [
 export const formatSum = (value) =>
   `${String(value).replace(/\B(?=(\d{3})+$)/g, ' ')} сум`;
 
-// Ranniy bron 28-dekabr kuni oxirigacha (Toshkent vaqti) amal qiladi
-const EARLY_DEADLINE = new Date('2026-12-29T00:00:00+05:00');
+// Ranniy bron 5-yanvar kuni oxirigacha (Toshkent vaqti) amal qiladi
+const EARLY_DEADLINE = new Date('2027-01-06T00:00:00+05:00');
 
 export const isEarlyBooking = (now = new Date()) => now < EARLY_DEADLINE;
 
